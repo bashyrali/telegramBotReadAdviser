@@ -1,10 +1,9 @@
 package events
 
 type Event struct {
-	Type    Type
-	Text    string
-	ID      int
-	Payload string
+	Type Type
+	Text string
+	Meta interface{}
 }
 type Fetcher interface {
 	Fetch(limit int, offset int) (events []Event, err error)

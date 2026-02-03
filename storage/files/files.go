@@ -64,8 +64,8 @@ func (s Storage) PickRandom(userName string) (page *storage.Page, err error) {
 		return nil, fmt.Errorf("No files available")
 	}
 
-	rand.Seed(time.Now().UnixNano())
-	n := rand.Intn(len(files))
+	r := rand.New(rand.NewSource(time.Now().UnixNano()))
+	n := r.Intn(len(files))
 
 	file := files[n]
 
