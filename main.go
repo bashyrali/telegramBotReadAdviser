@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"example.com/project/clients/telegram"
+	"example.com/project/events"
 )
 
 const (
@@ -14,7 +15,7 @@ const (
 func main() {
 
 	tg := telegram.New(tgHost, musttoken())
-	//fetcher := fetcher.New()
+	fetcher := events.Fetcher()
 
 	//processor := processor.New()
 
