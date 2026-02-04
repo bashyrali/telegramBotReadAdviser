@@ -6,7 +6,7 @@ type Event struct {
 	Meta interface{}
 }
 type Fetcher interface {
-	Fetch(limit int, offset int) (events []Event, err error)
+	Fetch(limit int) (events []Event, err error)
 }
 
 type Processor interface {

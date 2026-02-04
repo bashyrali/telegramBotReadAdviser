@@ -21,8 +21,8 @@ type TelegramClient struct {
 	client   http.Client
 }
 
-func New(host, token string) TelegramClient {
-	return TelegramClient{
+func New(host, token string) *TelegramClient {
+	return &TelegramClient{
 		host:     host,
 		basePath: "/bot" + token,
 		client:   http.Client{},

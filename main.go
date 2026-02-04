@@ -4,22 +4,34 @@ import (
 	"flag"
 	"log"
 
-	"example.com/project/clients/telegram"
-	"example.com/project/events"
+	tgClient "example.com/project/clients/telegram"
+	event_consumer "example.com/project/consumer/event-consumer"
+	"example.com/project/events/telegram"
+	"example.com/project/storage/files"
 )
 
 const (
-	tgHost = "https://api.telegram.org"
+	tgHost      = "https://api.telegram.org"
+	storagePath = "events.db"
+	batchSize   = 100
 )
 
 func main() {
 
-	tg := telegram.New(tgHost, musttoken())
-	fetcher := events.Fetcher()
-
-	//processor := processor.New()
-
-	//consumer.Start(fetcher, processor)
+	tg := tgClient.New(tgHost, musttoken())
+	eventsProcessor := telegram.NewProcessor(
+		tg,
+		files.New(storagePath),
+	)
+	log.Print("Starting consumer...")
+	consumer := event_consumer.New(
+		eventsProcessor,
+		eventsProcessor,
+		batchSize,
+	)
+	if err := consumer.Start(); err != nil {
+		log.Fatal("Consumer error: ", err)
+	}
 	// This is a sample Go program
 
 }
