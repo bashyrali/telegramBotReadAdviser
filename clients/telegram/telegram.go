@@ -35,7 +35,7 @@ func newBaseURL(token string) string {
 
 func (c *TelegramClient) Updates(offset int, limit int) (updates []Update, err error) {
 
-	defer func() { err = fmt.Errorf("updates doRequest fail: %w", err) }()
+	// defer func() { err = fmt.Errorf("updates doRequest fail: %w", err) }()
 
 	q := url.Values{}
 	q.Add("offset", strconv.Itoa(offset))
@@ -69,7 +69,7 @@ func (c *TelegramClient) SendMessage(chatID int, text string) error {
 }
 
 func (c *TelegramClient) doRequest(method string, query url.Values) (data []byte, err error) {
-	defer func() { err = fmt.Errorf("doRequest fail: %w", err) }()
+	// defer func() { err = fmt.Errorf("doRequest fail: %w", err) }()
 
 	u := url.URL{
 		Scheme: "https",

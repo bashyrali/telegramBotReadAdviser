@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	tgHost      = "https://api.telegram.org"
+	tgHost      = "api.telegram.org"
 	storagePath = "events.db"
 	batchSize   = 100
 )
@@ -35,11 +35,12 @@ func main() {
 	// This is a sample Go program
 
 }
+
 func musttoken() string {
-	token := flag.String("token-bot", "default_token", "token for access")
+	token := flag.String("token-bot", "", "token for access")
 	flag.Parse()
-	if *token != "default_token" {
-		log.Fatal("Token is required")
+	if *token == "" {
+		log.Fatal("Token is required %s", token)
 	}
 	return *token
 }
